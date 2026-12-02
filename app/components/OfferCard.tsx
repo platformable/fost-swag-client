@@ -67,12 +67,12 @@ const badgeStyles: Record<OfferTypeTypes, BadgeStyle> = {
     text: "#C4B5FD",
   },
   TRAINING: {
-    backgroundColor: "", // Dato no disponible en la imagen
+    backgroundColor: "",
     border: "",
     text: "",
   },
   EVENT: {
-    backgroundColor: "", // Dato no disponible en la imagen
+    backgroundColor: "",
     border: "",
     text: "",
   },
@@ -85,7 +85,7 @@ export default function OfferCard({
   title,
   description,
   ctaLabel = "Claim your offer →",
-  ctaHref = "#",
+  ctaHref = "",
 }: OfferCardProps) {
   const normalizedKey = (category || "").toUpperCase() as OfferTypeTypes
   const badge = badgeStyles[normalizedKey] ?? {

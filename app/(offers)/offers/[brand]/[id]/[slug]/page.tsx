@@ -4,47 +4,8 @@ import OfferCta from "@/app/components/OfferCta"
 import OfferCards from "@/app/components/OffersCards"
 import OffersTopSection from "@/app/components/OffersTopSection"
 import TermsConditionBox from "@/app/components/TermsConditionBox"
+import type SponsorOffer from "@/types/sponsorOfferTypes"
 const shareImg = "/DigitalSwag_url.png"
-
-type OfferData = {
-  sponsor_name: string
-  sponsor_url: string
-  logo_url: string
-  offer_type: string
-  id: string
-  sponsor_id: string
-  offer_type_id: string
-  offer_title: string
-  tagline: string
-  cta_text: string
-  offer_value: number
-  badge_label: string
-  is_active: boolean
-  landing_url: string | null
-  created_at: string
-  updated_at: string
-  offer_desc: string
-  what_you_get: string
-  redeem_step_01: string
-  redeem_step_02: string
-  redeem_step_03: string
-  redeem_step_04: string
-  coupon_code: string
-  discount_amount: string
-  price_after_discount: string
-  audience: string
-  redemption_method: string
-  expires_days: number
-  terms: string
-  useful_link_1: string
-  useful_link_2: string
-  course_link: string
-  contact_email: string
-}
-
-type SponsorOffer = {
-  data: OfferData
-}
 
 export async function generateMetadata({
   params,
@@ -53,14 +14,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id, slug, brand } = await params
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/offers/${id}`, {
-    cache: "no-store",
-  })
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/offers?filters[id]=${id}`,
+    {
+      cache: "no-store",
+    },
+  )
 
-  if (!res.ok) return {}
+  /*   if (!res.ok) return {} */
 
   const offer: SponsorOffer = await res.json()
-  const { offer_title, tagline, logo_url, sponsor_name } = offer?.data ?? {}
+  const { offer_title, tagline, logo_url, sponsor_name } = offer?.data[0] ?? {}
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://joinfost.io"
   const pageUrl = `${siteUrl}/offers/${brand}/${id}/${slug}`
@@ -101,12 +65,15 @@ export default async function OfferPage({
 }) {
   const { id } = await params
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/offers/${id}`, {
-    cache: "no-store",
-  })
-  if (!res.ok) {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/offers?filters[id]=${id}&populate=*`,
+    {
+      cache: "no-store",
+    },
+  )
+  /*  if (!res.ok) {
     throw new Error("Failed to fetch offers")
-  }
+  } */
   const offer: SponsorOffer = await res.json()
 
   const {
@@ -117,7 +84,7 @@ export default async function OfferPage({
     redeem_step_03,
     redeem_step_04,
     terms,
-  } = offer?.data || {}
+  } = offer?.data[0] || {}
 
   return (
     <div className="text-white pb-10">
@@ -130,8 +97,8 @@ export default async function OfferPage({
         redeemSteps3={redeem_step_03}
         redeemSteps4={redeem_step_04}
       />
-      <TermsConditionBox offer={offer.data} />
-      <OfferCta offer={offer.data} />
+      <TermsConditionBox offer={offer.data[0]} />
+      <OfferCta offer={offer.data[0]} />
     </div>
   )
 }

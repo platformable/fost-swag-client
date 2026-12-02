@@ -3,6 +3,7 @@ import ClaimOfferModal from "./claimOfferModal"
 import Link from "next/link"
 
 import ShareModal from "./ShareModal"
+import type SponsorOffer from "@/types/sponsorOfferTypes"
 
 type OfferTypeTypes =
   | "CREDIT"
@@ -69,43 +70,6 @@ const badgeStyles: Record<OfferTypeTypes, BadgeStyle> = {
   },
 }
 
-type SponsorOffer = {
-  data: {
-    sponsor_name: string
-    sponsor_url: string
-    logo_url: string
-    offer_type: string
-    id: string
-    sponsor_id: string
-    offer_type_id: string
-    offer_title: string
-    tagline: string
-    cta_text: string
-    offer_value: number
-    badge_label: string
-    is_active: boolean
-    landing_url: string | null
-    created_at: string
-    updated_at: string
-    offer_desc: string
-    what_you_get: string
-    redeem_step_01: string
-    redeem_step_02: string
-    redeem_step_03: string
-    redeem_step_04: string
-    coupon_code: string
-    discount_amount: string
-    price_after_discount: string
-    audience: string
-    redemption_method: string
-    expires_days: number
-    terms: string
-    useful_link_1: string
-    useful_link_2: string
-    course_link: string
-    contact_email: string
-  }
-}
 export default async function OffersTopSection({
   offer,
 }: {
@@ -123,10 +87,13 @@ export default async function OffersTopSection({
     redemption_method,
     expires_days,
     logo_url,
+    sponsor,
     contact_email,
-  } = (await offer?.data) || {}
+  } = (await offer.data[0]) || {}
 
-  const normalizedKey = (offer_type || "").toUpperCase() as OfferTypeTypes
+  const normalizedKey = (
+    offer_type?.offer_name || ""
+  ).toUpperCase() as OfferTypeTypes
   const badge = badgeStyles[normalizedKey] ?? {
     backgroundColor: "transparent",
     border: "transparent",
@@ -143,7 +110,7 @@ export default async function OffersTopSection({
         <div className="flex flex-col">
           <div className="w-56 h-56 bg-neutral-100 rounded-2xl flex items-center justify-center">
             <div className="text-center w-42 h-42 flex justify-center items-center">
-              {logo_url ? <img src={logo_url} alt="" /> : null}
+              {sponsor.logo_url ? <img src={sponsor.logo_url} alt="" /> : null}
             </div>
           </div>
 
@@ -151,16 +118,17 @@ export default async function OffersTopSection({
             <p className="text-slate-400 text-lg mb-2">Sponsored by</p>
 
             <h3 className="text-white text-4xl font-semibold mb-4">
-              {sponsor_name}
+              {/* {sponsor_name} */}
+              {sponsor.sponsor_name}
             </h3>
 
             <Link
-              href={sponsor_url || "#"}
+              href={sponsor.sponsor_url || "#"}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex cursor-pointer items-center justify-center px-8 py-3 rounded-xl bg-slate-800 text-white font-medium hover:bg-slate-700 transition"
             >
-              {sponsor_name}'s website
+              {sponsor.sponsor_name}'s website
             </Link>
           </div>
         </div>
@@ -175,7 +143,7 @@ export default async function OffersTopSection({
               border: borderStyle,
             }}
           >
-            {offer_type}
+            {offer_type?.offer_name}
           </span>
 
           <h1 className="mt-6 text-white text-2xl md:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight">
@@ -187,10 +155,10 @@ export default async function OffersTopSection({
           </p>
 
           <div className="mt-10 flex grid grid-cols-1 md:grid-cols-2 gap-4">
-            <ClaimOfferModal offer={offer.data} />
+            <ClaimOfferModal offer={offer.data[0]} />
 
             <ShareModal
-              title={`Check out this offer from ${sponsor_name}: ${offer_title}`}
+              title={`Check out this offer from ${sponsor.sponsor_name}: ${offer_title}`}
               //url={"#"}
             />
           </div>
@@ -235,7 +203,7 @@ export default async function OffersTopSection({
                         border: borderStyle,
                       }}
                     >
-                      {offer_type}
+                      {offer_type?.offer_name}
                     </span>
                   </p>
                 </div>

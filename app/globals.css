@@ -39,6 +39,45 @@ body {
   font-style: normal;
 }
 
+/* p {
+  margin-bottom: 1.5em;
+  margin-top: 0;
+} */
+
+/* p,
+span,
+a {
+  font-size: 1rem; 
+} */
+
+small {
+  font-size: 0.875rem; /* 14px */
+}
+
+h1 {
+  font-size: 3rem; /* 48px */
+}
+
+h2 {
+  font-size: 2.25rem; /* 36px */
+}
+
+h3 {
+  font-size: 1.875rem; /* 30px */
+}
+
+h4 {
+  font-size: 1.5rem; /* 24px */
+}
+
+h5 {
+  font-size: 1.25rem; /* 20px */
+}
+
+h6 {
+  font-size: 1.125rem; /* 18px */
+}
+
 input::placeholder {
   font-size: 14px;
 }

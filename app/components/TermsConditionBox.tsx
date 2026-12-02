@@ -2,7 +2,9 @@ type OfferData = {
   sponsor_name: string
   sponsor_url: string
   logo_url: string
-  offer_type: string
+  offer_type: {
+    offer_name: string
+  }
   id: string
   sponsor_id: string
   offer_type_id: string
