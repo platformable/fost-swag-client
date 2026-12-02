@@ -2,44 +2,14 @@
 
 import React, { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
+import { claimOffer } from "../actions/claim-offer"
+import type { SponsorOfferItem } from "@/types/sponsorOfferTypes"
 
-type SponsorOffer = {
-  sponsor_name: string
-  sponsor_url: string
-  logo_url: string
-  offer_type: string
-  id: string
-  sponsor_id: string
-  offer_type_id: string
-  offer_title: string
-  tagline: string
-  cta_text: string
-  offer_value: number
-  badge_label: string
-  is_active: boolean
-  landing_url: string | null
-  created_at: string
-  updated_at: string
-  offer_desc: string
-  what_you_get: string
-  redeem_step_01: string
-  redeem_step_02: string
-  redeem_step_03: string
-  redeem_step_04: string
-  coupon_code: string
-  discount_amount: string
-  price_after_discount: string
-  audience: string
-  redemption_method: string
-  expires_days: number
-  terms: string
-  useful_link_1: string
-  useful_link_2: string
-  course_link: string
-  contact_email: string
-}
-
-export default function ClaimOfferModal({ offer }: { offer: SponsorOffer }) {
+export default function ClaimOfferModal({
+  offer,
+}: {
+  offer: SponsorOfferItem
+}) {
   const [isOpen, setIsOpen] = useState(false)
 
   const [modalStates, setModalStates] = useState<
@@ -80,24 +50,16 @@ export default function ClaimOfferModal({ offer }: { offer: SponsorOffer }) {
       return
     }
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/offers/claim-offer`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            offer_id: offer?.id,
-            offer_title: offer?.offer_title,
-            offer_type: offer?.offer_type,
-            sponsor_name: offer?.sponsor_name,
-            offer_value: offer?.offer_value,
-            contact_email: offer?.contact_email,
-          }),
-        },
-      )
+      const formData = new FormData()
+      formData.append("email", email)
+      formData.append("offer_documentID", offer?.documentId)
+      formData.append("offer_title", offer?.offer_title)
+      formData.append("offer_type", offer?.offer_type?.offer_name)
+      formData.append("sponsor_name", offer?.sponsor?.sponsor_name)
+      formData.append("offer_value", String(offer?.offer_value))
+      formData.append("contact_email", offer?.contact_email)
+
+      const response = await claimOffer(formData)
 
       if (!response.ok) {
         throw new Error("Failed to claim offer")
@@ -107,8 +69,6 @@ export default function ClaimOfferModal({ offer }: { offer: SponsorOffer }) {
         setModalStates("initial")
         closeModal()
       }, 3000)
-
-      return response.json()
     } catch (error) {
       setModalStates("error")
       setError("Error claiming offer. Please try again later.")

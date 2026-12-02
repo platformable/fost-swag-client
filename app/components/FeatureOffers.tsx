@@ -7,17 +7,25 @@ type FeatureOffersProps = {
   offers: {
     data: {
       id: string
-      sponsor_name: string
-      sponsor_url: string
-      offer_type: string
+      sponsor: {
+        sponsor_name: string
+        sponsor_url: string
+      }
+
+      // sponsor_url is now nested under sponsor
+      offer_type: {
+        offer_name: string
+      }
       offer_title: string
       tagline: string
     }[]
     meta?: {
-      total: number
-      page: number
-      per_page: number
-      total_pages: number
+      pagination: {
+        total: number
+        page: number
+        per_page: number
+        total_pages: number
+      }
     }
   }
   currentPage?: number
@@ -148,16 +156,16 @@ export default function FeatureOffers({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4  max-w-screen-xl mx-auto mb-12">
-        {offers.data.length > 0 ? (
-          offers.data.map((offer, id) => {
+        {offers?.data?.length > 0 ? (
+          offers?.data?.map((offer, id) => {
             return (
               <OfferCard
                 key={id}
                 id={offer.id}
-                provider={offer.sponsor_name}
-                category={offer.offer_type}
-                title={offer.offer_title}
-                description={offer.tagline}
+                provider={offer?.sponsor.sponsor_name}
+                category={offer?.offer_type?.offer_name}
+                title={offer?.offer_title}
+                description={offer?.tagline}
               />
             )
           })
@@ -167,7 +175,7 @@ export default function FeatureOffers({
       </div>
 
       {/* Paginación */}
-      {offers.meta && offers.meta.total_pages > 1 && (
+      {offers.meta && offers.meta.pagination.total_pages > 1 && (
         <div className="flex justify-center items-center gap-2 max-w-screen-xl mx-auto pb-8">
           <button
             onClick={() => {
@@ -196,7 +204,7 @@ export default function FeatureOffers({
           </button>
 
           <span className="text-white px-4">
-            Page {currentPage} of {offers.meta.total_pages}
+            Page {currentPage} of {offers.meta.pagination.total_pages}
           </span>
 
           <button
@@ -219,7 +227,7 @@ export default function FeatureOffers({
               }
               router.push(`/?${params.toString()}`)
             }}
-            disabled={currentPage >= offers.meta.total_pages}
+            disabled={currentPage >= offers.meta.pagination.total_pages}
             className="px-4 py-2 rounded-lg bg-[#161A29] text-white border border-[#747271] hover:border-[#FC6200] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Next

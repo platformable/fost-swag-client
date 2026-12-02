@@ -5,7 +5,7 @@ export default function AboutPage() {
   return (
     <>
       <section className="text-white antialiased min-h-screen pb-16 pt-3 px-4 sm:px-6 lg:px-8  justify-center">
-        <div
+        {/*    <div
           className="hidden xl:block
       absolute
       right-[10px]
@@ -17,8 +17,8 @@ export default function AboutPage() {
       blur-[120px]
     "
         />
-
-        <div
+ */}
+        {/*  <div
           className="
       absolute
       left-1/4
@@ -29,7 +29,7 @@ export default function AboutPage() {
       bg-red-500/20
       blur-[140px] hidden xl:block
     "
-        />
+        /> */}
 
         <AboutHero />
 
