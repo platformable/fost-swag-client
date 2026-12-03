@@ -52,7 +52,7 @@ export default function RootLayout({
       <Navbar />
       {children}
       <Script
-        src="https://analytics.digitalswag.joinfost.io/track.js"
+        src="https://analytics.platformable.com/track.js"
         data-site-id="swag-marketplace-cd0b631e"
         strategy="afterInteractive"
       />

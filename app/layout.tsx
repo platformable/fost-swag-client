@@ -50,6 +50,11 @@ export default function RootLayout({
     <html lang="en" className={``}>
       <body className="">
         <Providers>{children}</Providers>
+        <Script
+          src="https://analytics.platformable.com/track.js"
+          data-site-id="swag-marketplace-cd0b631e"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
