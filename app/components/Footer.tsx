@@ -88,7 +88,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="https://docs.google.com/presentation/d/1uDo8zgdkozcezAHq_CLHIjulrm9GMHddgt38RXj82h4/edit?slide=id.g329b9af018a_1_0#slide=id.g329b9af018a_1_0"
+                    href="https://datasetstorage.ams3.cdn.digitaloceanspaces.com/fost-media/FOST%20Sponsorship%202027.pdf"
                     target="_blank"
                     className=""
                   >
