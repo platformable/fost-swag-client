@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 
 import Providers from "@/app/providers"
+import Script from "next/script"
 const shareImg = "/DigitalSwag_url.png"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://swag.fost.app"
@@ -49,6 +50,11 @@ export default function RootLayout({
     <html lang="en" className={``}>
       <body className="">
         <Providers>{children}</Providers>
+        <Script
+          src="https://analytics.platformable.com/track.js"
+          data-site-id="swag-marketplace-cd0b631e"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
