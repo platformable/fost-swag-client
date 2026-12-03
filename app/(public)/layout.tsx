@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
+import Script from "next/script"
 import "../globals.css"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
@@ -50,6 +51,11 @@ export default function RootLayout({
     <Providers>
       <Navbar />
       {children}
+      <Script
+        src="https://analytics.platformable.com/track.js"
+        data-site-id="swag-marketplace-cd0b631e"
+        strategy="afterInteractive"
+      />
       <Footer />
     </Providers>
   )
